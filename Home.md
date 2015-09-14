@@ -6,13 +6,20 @@ Glances is a cross-platform curses-based system monitoring tool written in Pytho
 
 see <https://github.com/nicolargo/glances> and <https://github.com/nicolargo/glances/blob/master/docs/glances-doc.rst>
 
-Add my repository
+Add my repository from shell
 
-` yum install `[`http://mirror.de-labrusse.fr/NethServer/6/noarch/nethserver-stephdl-1.0.0-1.ns6.noarch.rpm`]
+>cat << 'EOF' > /etc/yum.repos.d/dz00te.repo   
+[dz00te]   
+name=dz00te repository for nethserver $releasever - $basearch   
+baseurl=http://mirror.framassa.org/NethServer/$releasever   
+enabled=0  
+gpgcheck=1  
+gpgkey=http://mirror.framassa.org/NethServer/RPM-GPG-KEY-dz00te  
+EOF   
 
 then install the module
 
-` yum install nethserver-glances --enablerepo=stephdl`
+` yum install nethserver-glances --enablerepo=dz00te`
 
 after that you need to launch the sensor detection
 
@@ -28,14 +35,14 @@ After the installation the service which control the web interface is launched, 
 
 can be also {restart,start,stop,status}
 
-or you can use the neth way (enabled/disabled) <---once disabled you can still to use glances in a terminal
+or you can use the neth way (enabled/disabled) <---once disabled you can still to use glances in a terminal   
 
 `   config setprop glances status disabled`    
 `   signal-event nethserver-glances-update`    
 
 each time you launch that signal-event, you will update glances and its dependencies
 
-you can see the internal configuration database
+you can see the internal configuration database   
 
 ` # config show glances`    
 `  glances=service`   
@@ -47,17 +54,17 @@ once you have modified a property you need to launch a signal-event :     signal
 
   * Private/Public access
 by default glances is allowed only on the private side, eg : your local network.
-if you want to modify it (private|public)
+if you want to modify it (private|public)   
 `     config setprop glances access public`    
 `     signal-event nethserver-glances-update`    
 
-  *in order to disable the glances web interface (and continue to use the CLI)
-if you want to modify it (enabled|disabled)
+  * in order to disable the glances web interface (and continue to use the CLI)
+if you want to modify it (enabled|disabled)   
 `     config setprop glances status disabled`    
 `     signal-event nethserver-glances-update`    
 
-  *You can change the default TCP port**
-if you want to modify it 
+  * You can change the default TCP port**
+if you want to modify it     
 `     config setprop glances TCPPort 55555`     
 `     signal-event nethserver-glances-update`    
     
